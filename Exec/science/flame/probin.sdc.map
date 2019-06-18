@@ -44,5 +44,7 @@
 &extern
   rtol_spec = 1.d-10
   atol_spec = 1.d-10
+  eos_ttol = 1.d-12
+  eos_dtol = 1.d-12
 
 /
