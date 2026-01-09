@@ -34,6 +34,8 @@ def doit(plotfile):
     ds = CastroDataset(plotfile)
     ds._periodicity = (True, True, True)
 
+    zoom = 5
+
     t_drive = 0.0
     if "[*] castro.drive_initial_convection_tmax" in ds.parameters:
         t_drive = ds.parameters["[*] castro.drive_initial_convection_tmax"]
@@ -54,8 +56,8 @@ def doit(plotfile):
     # transfer function
     vals = [-20, -19.5, -19, -18.5, -18, -17, -16, -15, -14,
             14, 15, 16, 17, 18, 18.5, 19, 19.5, 20]
-    alpha = [0.5, 0.4, 0.4, 0.3, 0.3, 0.2, 0.2, 0.1, 0.1,
-             0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5]
+    alpha = [0.5, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1, 0.05,
+             0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5]
     sigma = 0.1
 
     tf =  yt.ColorTransferFunction((min(vals), max(vals)))
@@ -87,10 +89,10 @@ def doit(plotfile):
 
     cam.switch_orientation(normal_vector=normal, north_vector=[0., 0., 1.])
     cam.set_width(ds.domain_width)
-    cam.zoom(5.0)
+    cam.zoom(zoom)
     sc.camera = cam
 
-    sc.save_annotated(f"{plotfile}_enuc_annotated.png",
+    sc.save_annotated(f"{plotfile}_enuc_zoom{zoom}.png",
                       label_fontsize="18",
                       label_fmt="%.1f",
                       sigma_clip=3,
